@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <title>Agenda</title>
+</head>
+<body>
+
+<h2>Control de Agenda</h2>
+
+<form id="formCita">
+    <input type="text" id="paciente" placeholder="Paciente"><br><br>
+    <input type="date" id="fecha"><br><br>
+    <input type="time" id="hora"><br><br>
+    <button type="submit">Agendar</button>
+</form>
+
+<ul id="listaCitas"></ul>
+
+<script>
+let citas = [];
+
+document.getElementById("formCita").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let paciente = document.getElementById("paciente").value;
+    let fecha = document.getElementById("fecha").value;
+    let hora = document.getElementById("hora").value;
+
+    citas.push({paciente, fecha, hora});
+    mostrarCitas();
+});
+
+function mostrarCitas(){
+    let lista = document.getElementById("listaCitas");
+    lista.innerHTML = "";
+
+    citas.forEach(c => {
+        lista.innerHTML += `<li>${c.paciente} - ${c.fecha} ${c.hora}</li>`;
+    });
+}
+</script>
+
+</body>
+</html>

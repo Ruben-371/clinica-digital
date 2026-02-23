@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <title>Reportes</title>
+</head>
+<body>
+
+<h2>Reportes</h2>
+<a href="dashboard.html">Volver al Dashboard</a>
+
+<h3>Reporte General</h3>
+
+<p>Total Pacientes: <span id="totalPacientes">0</span></p>
+<p>Total Médicos: <span id="totalMedicos">0</span></p>
+<p>Total Citas: <span id="totalCitas">0</span></p>
+
+<button onclick="generarReporte()">Generar Reporte</button>
+
+<script>
+function generarReporte(){
+    document.getElementById("totalPacientes").innerText = 20;
+    document.getElementById("totalMedicos").innerText = 5;
+    document.getElementById("totalCitas").innerText = 12;
+}
+</script>
+
+</body>
+</html>

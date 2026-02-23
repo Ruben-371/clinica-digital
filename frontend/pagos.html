@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <title>Pagos</title>
+</head>
+<body>
+
+<h2>Control de Pagos</h2>
+<a href="dashboard.html">Volver al Dashboard</a>
+
+<h3>Registrar Pago</h3>
+
+<form id="formPago">
+    <input type="text" id="paciente" placeholder="Paciente"><br><br>
+    <input type="number" id="monto" placeholder="Monto"><br><br>
+    <select id="metodo">
+        <option>Efectivo</option>
+        <option>Tarjeta</option>
+    </select><br><br>
+    <button type="submit">Registrar</button>
+</form>
+
+<h3>Lista de Pagos</h3>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Paciente</th>
+            <th>Monto</th>
+            <th>Método</th>
+        </tr>
+    </thead>
+    <tbody id="tablaPagos"></tbody>
+</table>
+
+<script>
+let pagos = [];
+
+document.getElementById("formPago").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let paciente = document.getElementById("paciente").value;
+    let monto = document.getElementById("monto").value;
+    let metodo = document.getElementById("metodo").value;
+
+    pagos.push({paciente, monto, metodo});
+    mostrarPagos();
+});
+
+function mostrarPagos(){
+    let tabla = document.getElementById("tablaPagos");
+    tabla.innerHTML = "";
+
+    pagos.forEach(p => {
+        tabla.innerHTML += `
+            <tr>
+                <td>${p.paciente}</td>
+                <td>${p.monto}</td>
+                <td>${p.metodo}</td>
+            </tr>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>

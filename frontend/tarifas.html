@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <title>Gestor de Tarifas</title>
+</head>
+<body>
+
+<h2>Gestor de Tarifas</h2>
+<a href="dashboard.html">Volver al Dashboard</a>
+
+<form id="formTarifa">
+    <input type="text" id="especialidad" placeholder="Especialidad"><br><br>
+    <input type="number" id="costo" placeholder="Costo"><br><br>
+    <button type="submit">Guardar Tarifa</button>
+</form>
+
+<h3>Lista de Tarifas</h3>
+
+<ul id="listaTarifas"></ul>
+
+<script>
+let tarifas = [];
+
+document.getElementById("formTarifa").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let especialidad = document.getElementById("especialidad").value;
+    let costo = document.getElementById("costo").value;
+
+    tarifas.push({especialidad, costo});
+    mostrarTarifas();
+});
+
+function mostrarTarifas(){
+    let lista = document.getElementById("listaTarifas");
+    lista.innerHTML = "";
+
+    tarifas.forEach(t => {
+        lista.innerHTML += `<li>${t.especialidad} - $${t.costo}</li>`;
+    });
+}
+</script>
+
+</body>
+</html>

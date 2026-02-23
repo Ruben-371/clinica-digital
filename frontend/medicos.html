@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <title>Control de Médicos</title>
+</head>
+<body>
+
+<h2>Control de Médicos</h2>
+
+<a href="dashboard.html">Volver al Dashboard</a>
+
+<h3>Agregar Médico</h3>
+
+<form id="formMedico">
+    <input type="text" id="nombre" placeholder="Nombre del médico"><br><br>
+    <input type="text" id="especialidad" placeholder="Especialidad"><br><br>
+    <button type="submit">Guardar</button>
+</form>
+
+<h3>Lista de Médicos</h3>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Especialidad</th>
+        </tr>
+    </thead>
+    <tbody id="tablaMedicos"></tbody>
+</table>
+
+<script>
+let medicos = [];
+
+document.getElementById("formMedico").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let especialidad = document.getElementById("especialidad").value;
+
+    medicos.push({nombre, especialidad});
+    mostrarMedicos();
+});
+
+function mostrarMedicos(){
+    let tabla = document.getElementById("tablaMedicos");
+    tabla.innerHTML = "";
+
+    medicos.forEach(m => {
+        tabla.innerHTML += `
+            <tr>
+                <td>${m.nombre}</td>
+                <td>${m.especialidad}</td>
+            </tr>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>

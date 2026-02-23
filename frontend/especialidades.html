@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <title>Especialidades Médicas</title>
+</head>
+<body>
+
+<h2>Especialidades Médicas</h2>
+<a href="dashboard.html">Volver al Dashboard</a>
+
+<form id="formEspecialidad">
+    <input type="text" id="nombre" placeholder="Nombre de la especialidad"><br><br>
+    <input type="text" id="descripcion" placeholder="Descripción"><br><br>
+    <button type="submit">Agregar</button>
+</form>
+
+<h3>Lista de Especialidades</h3>
+
+<ul id="listaEspecialidades"></ul>
+
+<script>
+let especialidades = [];
+
+document.getElementById("formEspecialidad").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let descripcion = document.getElementById("descripcion").value;
+
+    especialidades.push({nombre, descripcion});
+    mostrarEspecialidades();
+});
+
+function mostrarEspecialidades(){
+    let lista = document.getElementById("listaEspecialidades");
+    lista.innerHTML = "";
+
+    especialidades.forEach(e => {
+        lista.innerHTML += `<li>${e.nombre} - ${e.descripcion}</li>`;
+    });
+}
+</script>
+
+</body>
+</html>

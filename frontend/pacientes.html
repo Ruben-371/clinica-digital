@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <title>Pacientes</title>
+</head>
+<body>
+
+<h2>Control de Pacientes</h2>
+
+<form id="formPaciente">
+    <input type="text" id="nombre" placeholder="Nombre"><br><br>
+    <input type="text" id="telefono" placeholder="Teléfono"><br><br>
+    <button type="submit">Agregar Paciente</button>
+</form>
+
+<h3>Lista de Pacientes</h3>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+        </tr>
+    </thead>
+    <tbody id="tablaPacientes"></tbody>
+</table>
+
+<script>
+let pacientes = [];
+
+document.getElementById("formPaciente").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let telefono = document.getElementById("telefono").value;
+
+    pacientes.push({nombre, telefono});
+    mostrarPacientes();
+});
+
+function mostrarPacientes(){
+    let tabla = document.getElementById("tablaPacientes");
+    tabla.innerHTML = "";
+
+    pacientes.forEach(p => {
+        tabla.innerHTML += `
+            <tr>
+                <td>${p.nombre}</td>
+                <td>${p.telefono}</td>
+            </tr>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
